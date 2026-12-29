@@ -23,6 +23,7 @@ Extract the zip, then see *Install* below.
 - **Automatic on AniList and MyAnimeList pages:** the number on the icon is how many songs were found.
 - **Episode box:** type an episode number (it is filled in by itself when a watching site, or an AniList / MyAnimeList address, says "Episode 5"). The songs that play in that episode are highlighted, and the skip times of that episode are shown: **AniSkip** first, then what people sent to the community database. Songs only get highlighted where the source lists their episodes (many anime have no episode information; the add-on says so).
 - **Add a song** button (before *What song is this?*): add a song of the open anime by hand, the same way as in the plugin. Type the song and the **artist (required)**, press *Search YouTube for this song* and pick a result: a tick means the song title and the artist are in the video title (or the artist is the channel). A song that cannot be verified is only added with *Add anyway*. Your songs are kept in this browser, shown after the others ("added by you"), and sent to the community database when sending is on in Settings (only the songs you added are sent when the list came from the database).
+- **Opening and ending times from streaming sites:** when you watch an episode on a site whose video player gives its skip-intro / skip-outro times or chapter marks (a chapter track of the video, or the intro / outro data the player downloads), the add-on notes them for that anime and episode and adds them to the community database (when sending is on). It only keeps them when the page title names exactly one anime and the episode number is in the page address or title. Nothing to set up; the times then show in the episode box.
 - **What song is this?** button: listens to the audio of the current tab for 10 seconds (5 to 20 in Settings), names the song with **AudD** or **ACRCloud**, then tells you the **anime and which OP or ED** it is. It looks in your community database first, then AnisongDB, then asks MyAnimeList to confirm the number (MyAnimeList has no song search, so it only confirms). Click the anime's name to open its song list. The tab keeps playing out loud while it listens; keep the add-on window open until it finishes.
 - Settings from the plugin that apply here: which sites to search, community database first, send automatically, keep the anime name in the YouTube search, your name on sent songs.
 
@@ -52,6 +53,7 @@ Good to know: Firefox only keeps an unsigned add-on until it is closed, so repea
 | `activeTab` and `scripting` | When you open the popup on a site that is not AniList or MyAnimeList, it reads that page's title to guess the anime. Only the page you opened it on, only when you open it. |
 | `anilist.co`, `graphql.anilist.co` | Reads the anime's names and ids; detects AniList anime pages. |
 | `myanimelist.net` | Reads the song list of the anime page; detects MyAnimeList anime pages. |
+| All `https` sites (content script) | Only to find opening / ending times in video players on watching sites: it reads the video's chapter marks and the skip-intro data the player downloads, and sends the page title, the episode number and those times to the add-on. Nothing else on a page is read, changed or sent. |
 | `anisongdb.com` | Song source, and finding an anime by its song. |
 | `www.youtube.com` | Only when you press *Search YouTube for this song* in *Add a song*: checks that the song exists. |
 | `tabCapture` | Only when you press **What song is this?**: hears the current tab's audio for a few seconds. |
@@ -72,6 +74,8 @@ Each person uses their own key, so nothing secret is in this public code. In Set
 - The AnisongDB and MyAnimeList readers are the ones from the plugin; the add-on was tested with the sites' answers copied by hand, not with the live sites. Song recognition was tested with a fake audio tone and fake recognizer answers; the real AudD and ACRCloud were not called.
 
 ## Changelog
+
+- **1.5.0** - Finds the opening and ending times that streaming sites' video players give (chapter marks and skip-intro / skip-outro data) and keeps them per anime and episode, adding them to the community database. No new settings. New permission: a content script on https sites.
 
 - **1.4.0** - New **Add a song** button before *What song is this?*: add a song by hand with a required artist, a YouTube search to pick the video and verify the song, and an *Add anyway* option; saved in the browser and sent to the community database. New permission: `www.youtube.com`.
 

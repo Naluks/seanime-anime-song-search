@@ -4,7 +4,7 @@ const chrome = globalThis.browser || globalThis.chrome // Firefox calls it "brow
 
 export const SB_URL = "https://ycqkuszusmaivnjydocw.supabase.co"
 export const SB_KEY = "sb_publishable_qgKsIERc3IlS_i7fPerRdQ_Tn9JgsP2" // the public key: safe to ship, it can only do what the database rules allow
-export const VERSION = "1.4.0"
+export const VERSION = "1.5.0"
 
 export const clean = (s) => String(s === undefined || s === null ? "" : s)
 
@@ -741,7 +741,13 @@ export async function skipTimes(media, ep) {
     const key = media.id + ":" + ep
     if (skipCache[key]) return skipCache[key]
     const out = { op: null, ed: null, from: {} }
-    if (Number(media.idMal) > 0) {
+    // the times a streaming site's player gave for this anime and episode
+    try {
+        const loc = await load("site-" + media.id + ":" + ep, null)
+        ;["op", "ed"].forEach((k) => { if (loc && loc[k] && loc[k].endTime > loc[k].startTime) { out[k] = { startTime: loc[k].startTime, endTime: loc[k].endTime }; out.from[k] = "a streaming site" } })
+    }
+    catch (e) {}
+    if (Number(media.idMal) > 0 && (!out.op || !out.ed)) {
         try {
             const res = await fx("https://api.aniskip.com/v2/skip-times/" + Number(media.idMal) + "/" + ep + "?types=op&types=ed&episodeLength=0", { headers: { "Accept": "application/json" } }, 12000)
             if (res.ok) {

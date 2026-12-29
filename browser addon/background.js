@@ -1,5 +1,6 @@
 // Runs by itself when an AniList or MyAnimeList anime page is open: finds the songs and adds them to the community database.
 import { getSettings, fromUrl, animeById, lookup, songCount } from "./lib.js"
+import { saveFromSite } from "./site.js"
 const chrome = globalThis.browser || globalThis.chrome // Firefox calls it "browser" (promises); Chrome and Brave use "chrome"
 
 const handled = {}
@@ -33,3 +34,8 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
     if (change.url || change.status === "complete") check(tabId, change.url || tab.url).catch(() => {})
 })
 chrome.tabs.onRemoved.addListener((tabId) => { delete handled[tabId] })
+
+// opening / ending times found in the video player of a watching site
+chrome.runtime.onMessage.addListener((msg, sender) => {
+    if (msg && msg.type === "ass-times" && sender && sender.tab) saveFromSite(sender.tab, msg).catch(() => {})
+})
