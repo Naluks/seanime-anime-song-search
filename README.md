@@ -120,6 +120,8 @@ Open **Songs database** in the sidebar and expand **Community sharing**. Everyth
 
 The same songs and the same community database, in your browser: the [**browser addon**](https://github.com/Naluks/seanime-find-op-and-ending/tree/main/browser%20addon) folder holds an extension for Chrome, Brave and Edge. Open an anime page on AniList, MyAnimeList or any other site and it shows the openings and endings with YouTube links, and adds what it finds to the database. A **What song is this?** button listens to the tab and tells you the anime and OP/ED. See that folder's README to install it.
 
+The website now has a songs-first layout, per-tab statistics, a visitor count, English / Romaji titles (with alternative and short titles), a [download page for the add-on](https://naluks.github.io/seanime-find-op-and-ending/get.html), a [plugin page](https://naluks.github.io/seanime-find-op-and-ending/seanime.html) and a link to the general [Anime song search](https://naluks.github.io/anime-song-search/) site. Run the newest `supabase-setup.sql` once for the visitor count.
+
 > Older designs are saved in the `backups` folder: the add-on's first design, the website's first design (the one the site uses), and a minimal website design that was tried.
 
 ## Changelog

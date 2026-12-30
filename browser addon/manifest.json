@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Seanime Songs",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Shows the openings and endings of the anime you are looking at, with YouTube links, and adds them to the community songs database used by the Find Anime Songs plugin for Seanime.",
   "icons": {
     "16": "icon.png",
@@ -32,7 +32,8 @@
     "https://www.youtube.com/*",
     "https://api.audd.io/*",
     "https://*.acrcloud.com/*",
-    "https://ycqkuszusmaivnjydocw.supabase.co/*"
+    "https://ycqkuszusmaivnjydocw.supabase.co/*",
+    "https://raw.githubusercontent.com/*"
   ],
   "content_scripts": [
     {

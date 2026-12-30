@@ -1,7 +1,7 @@
 import {
     getSettings, setSettings, DEFAULTS, fromUrl, titleFromPage, animeById, searchAnime, lookup, getSongs, shown, viewPrefs, setPref,
     songLink, songCount, songKey, titleOf, displayTitle, cleanSong, epsText, reportSong, sendMine, SITE_NAME, remember, whoAmI, load, save,
-    episodeFromText, inRanges, clock, skipTimes, manualSongs, addManual, epRanges, findOnYoutube,
+    EDITION, latestVersion, newer, episodeFromText, inRanges, clock, skipTimes, manualSongs, addManual, epRanges, findOnYoutube,
 } from "./lib.js"
 import { recordTab, recognize, findAnime, searchSongs } from "./listen.js"
 const chrome = globalThis.browser || globalThis.chrome // Firefox calls it "browser" (promises); Chrome and Brave use "chrome"
@@ -250,7 +250,6 @@ function renderAdd() {
     const title = h("input", { id: "ad-t", type: "text", placeholder: "Song title" })
     const artist = h("input", { id: "ad-r", type: "text", placeholder: "Artist (required)" })
     const link = h("input", { id: "ad-l", type: "text", placeholder: "YouTube link (filled in when you pick a result)" })
-    const eps = h("input", { id: "ad-e", type: "text", placeholder: "Episodes it plays in, like 1-12 or 4,6,8 (optional)" })
     const res = h("div", { id: "ad-res", class: "dim" })
     const msg = h("div", { id: "ad-msg", class: "dim", text: addForm.msg })
     const force = h("button", { type: "button", id: "ad-force", text: "Add anyway (could not verify it)" })
@@ -300,7 +299,7 @@ function renderAdd() {
         if (!addForm.verified[url] && !forced) { addForm.need = true; force.hidden = false; return say("This song is not verified yet. Press \"Search YouTube for this song\" and pick a result with a tick, or press \"Add anyway\".", true) }
         const k = kind.value
         let added = false
-        try { added = await addManual(state.media, k, { title: song, artist: who, link: url, ranges: epRanges(eps.value) }) }
+        try { added = await addManual(state.media, k, { title: song, artist: who, link: url, ranges: [] }) }
         catch (e) { return say("Could not save the song: " + e.message, true) }
         if (!added) return say("That song is already in the " + (k === "op" ? "openings" : "endings") + " of " + nameOf(state.media) + ".", true)
         let sent = ""
@@ -310,11 +309,11 @@ function renderAdd() {
         addForm.found = null; addForm.need = false; addForm.verified = {}
         await reshow(); renderLists()
         say("Added \"" + song + "\" to " + nameOf(state.media) + (sent === "sent" ? " and sent to the community database." : state.settings.autoSend ? ". (" + sent + ")" : ". Turn on sending in Settings to share it."))
-        title.value = ""; artist.value = ""; link.value = ""; eps.value = ""; res.textContent = ""; force.hidden = true
+        title.value = ""; artist.value = ""; link.value = ""; res.textContent = ""; force.hidden = true
     }
     const find2 = h("button", { type: "button", text: "Search YouTube for this song", onclick: find })
     force.addEventListener("click", () => add(true))
-    box.appendChild(h("div", { class: "frm" }, [kind, title, artist, find2, res, link, eps, h("div", {}, [h("button", { type: "button", text: "Add the song", onclick: () => add(false) }), " ", force]), msg]))
+    box.appendChild(h("div", { class: "frm" }, [kind, title, artist, find2, res, link, h("div", {}, [h("button", { type: "button", text: "Add the song", onclick: () => add(false) }), " ", force]), msg]))
     drawResults()
 }
 
@@ -422,6 +421,10 @@ async function renderSettings() {
     name.value = s.name || ""
     name.addEventListener("change", async () => { state.settings = await setSettings({ name: name.value.trim() }) })
     set.appendChild(h("label", { class: "col" }, [h("div", { class: "hint", text: "Shown on the songs you send (empty = a random name made for this add-on)." }), name]))
+    const showN = h("input", { type: "checkbox" })
+    showN.checked = !s.hideName
+    showN.addEventListener("change", async () => { state.settings = await setSettings({ hideName: !showN.checked }); drawNameRow() })
+    set.appendChild(h("label", {}, [showN, h("div", {}, ["Show the name box at the top of the add-on"])]))
     set.appendChild(h("h3", { text: "My own short names" }))
     const al = h("textarea", { placeholder: "tensura = Tensei shitara Slime Datta Ken\nsao = Sword Art Online" })
     al.value = s.aliases || ""
@@ -438,6 +441,14 @@ async function renderSettings() {
     set.appendChild(h("div", { style: "height:.6rem" }))
     set.appendChild(h("button", { text: "Send every list again", onclick: async () => { await chrome.storage.local.remove("sent"); setStatus("Done: lists are sent again the next time you search them.") } }))
     box.appendChild(set)
+}
+async function drawNameRow() {
+    const row = $("nameRow")
+    row.hidden = !!state.settings.hideName
+    if (row.hidden) return
+    const i = $("nameIn")
+    i.value = state.settings.name || ""
+    i.placeholder = await whoAmI()
 }
 let inSettings = false
 function toggleSettings() {
@@ -467,6 +478,29 @@ async function pageTitles(tab) {
 async function start() {
     state.settings = await getSettings()
     $("gear").addEventListener("click", toggleSettings)
+    $("webBtn").addEventListener("click", () => { try { chrome.tabs.create({ url: EDITION.site }) } catch (e) { window.open(EDITION.site) } })
+    drawNameRow()
+    $("nameSet").addEventListener("click", async () => {
+        const v = $("nameIn").value.trim()
+        state.settings = await setSettings({ name: v })
+        $("nameIn").placeholder = await whoAmI()
+        $("nameMsg").textContent = v ? "Name set." : "Name cleared: a random name is used."
+        setTimeout(() => { $("nameMsg").textContent = "" }, 2500)
+    })
+    $("nameIn").addEventListener("keydown", (e) => { if (e.key === "Enter") $("nameSet").click() })
+    $("nameHide").addEventListener("click", async () => {
+        state.settings = await setSettings({ hideName: true })
+        drawNameRow()
+    })
+    latestVersion().then((v) => {
+        const mine = chrome.runtime.getManifest().version
+        if (v && newer(v, mine)) {
+            const a = $("upd")
+            a.textContent = "New update available (" + v + ")"
+            a.href = "https://github.com/" + EDITION.repo
+            a.hidden = false
+        }
+    }).catch(() => {})
     // Firefox does not give an add-on access to websites when it is installed: ask once
     try {
         const origins = (chrome.runtime.getManifest().host_permissions || [])

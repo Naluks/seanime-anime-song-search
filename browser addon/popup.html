@@ -7,9 +7,10 @@
 </head>
 <body>
 <header>
-  <span class="brand">Seanime Songs</span>
-  <span class="hbtns"><button id="addBtn" title="Add a song of this anime by hand">Add a song</button> <button id="listenBtn" title="Listen to the song playing in this tab">What song is this?</button> <button id="gear" title="Settings">Settings</button></span>
+  <span class="brand">Seanime Songs <a id="upd" class="upd" href="#" target="_blank" rel="noopener" hidden></a></span>
+  <span class="hbtns"><button id="addBtn" title="Add a song of this anime by hand">Add a song</button> <button id="listenBtn" title="Listen to the song playing in this tab">What song is this?</button> <button id="webBtn" title="Open the website">Website</button> <button id="gear" title="Settings">Settings</button></span>
 </header>
+<div id="nameRow" class="namerow" hidden><input id="nameIn" type="text" maxlength="40" autocomplete="off"><button id="nameSet">Set</button><button id="nameHide" title="Hide this box (you can change the name in Settings)">Hide</button><span id="nameMsg" class="dim"></span></div>
 <div id="perm" class="perm" hidden><span>Firefox needs your permission to read AniList, MyAnimeList, AnisongDB, YouTube and the community database.</span> <button id="permBtn">Allow</button></div>
 <main id="songsView">
   <section id="add" class="listen" hidden></section>
