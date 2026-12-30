@@ -1,12 +1,12 @@
 # Seanime Songs (browser add-on)
 
-**Website: https://naluks.github.io/seanime-find-op-and-ending/** | **Plugin: [Find Anime Songs](https://github.com/Naluks/seanime-find-op-and-ending)**
+**Website: https://naluks.github.io/seanime-anime-song-search/** | **Plugin: [Find Anime Songs](https://github.com/Naluks/seanime-anime-song-search)**
 
 A browser extension for **Chrome, Brave and Edge** (Manifest V3), with a **Firefox** build. Open an anime page and click its icon: it shows the **openings and endings** of that anime with a **YouTube link** for each song, and **adds the songs it finds to the community database** that the Find Anime Songs plugin for Seanime uses.
 
-**[⬇ Download the add-on (zip)](https://github.com/Naluks/seanime-find-op-and-ending/releases/latest/download/browser-addon.zip)** | [All releases](https://github.com/Naluks/seanime-find-op-and-ending/releases/latest)
+**[⬇ Download the add-on (zip)](https://github.com/Naluks/seanime-anime-song-search/releases/latest/download/browser-addon.zip)** | [All releases](https://github.com/Naluks/seanime-anime-song-search/releases/latest)
 
-**[⬇ Firefox build (zip)](https://github.com/Naluks/seanime-find-op-and-ending/releases/latest/download/browser-addon-firefox.zip)**
+**[⬇ Firefox build (zip)](https://github.com/Naluks/seanime-anime-song-search/releases/latest/download/browser-addon-firefox.zip)**
 
 Extract the zip, then see *Install* below.
 
@@ -80,6 +80,7 @@ Each person uses their own key, so nothing secret is in this public code. In Set
 
 ## Changelog
 
+- **1.6.1** - The repository was renamed to **seanime-anime-song-search**: the Website button, the update link and the update check use the new address.
 - **1.6.0** - Website button. Name box at the top with Set and Hide (moved to Settings when hidden). Orange "New update available" link after the title, leading to this add-on's GitHub page. "Add a song" no longer has an episode box.
 - **1.5.0** - Finds the opening and ending times that streaming sites' video players give (chapter marks and skip-intro / skip-outro data) and keeps them per anime and episode, adding them to the community database. No new settings. New permission: a content script on https sites.
 

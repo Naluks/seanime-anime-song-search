@@ -1,7 +1,7 @@
 # Find Anime Songs
 
-**🌐 Website: https://naluks.github.io/seanime-find-op-and-ending/**  
-**🧩 Browser add-on (Chrome / Brave / Edge / Firefox): [browser addon](https://github.com/Naluks/seanime-find-op-and-ending/tree/main/browser%20addon)**
+**🌐 Website: https://naluks.github.io/seanime-anime-song-search/**  
+**🧩 Browser add-on (Chrome / Brave / Edge / Firefox): [browser addon](https://github.com/Naluks/seanime-anime-song-search/tree/main/browser%20addon)**
 
 > Every opening and ending of an anime, with songs, videos and skip times.
 
@@ -12,8 +12,8 @@ Find Anime Songs (formerly *Find OP and END*) adds an **OP / ED** button to ever
 | **ID** | `find-op-and-end` |
 | **Author** | Naluks |
 | **Language** | Multi-language, written in JavaScript |
-| **Manifest URL** | `https://raw.githubusercontent.com/Naluks/seanime-find-op-and-ending/main/find-op-and-end.json` |
-| **Website** | https://naluks.github.io/seanime-find-op-and-ending/ |
+| **Manifest URL** | `https://raw.githubusercontent.com/Naluks/seanime-anime-song-search/main/find-op-and-end.json` |
+| **Website** | https://naluks.github.io/seanime-anime-song-search/ |
 
 ## Features
 
@@ -83,7 +83,7 @@ Open **Songs database** in the sidebar and expand **Community sharing**. Everyth
 2. Click **Add extension** and paste this manifest URL:
 
    ```
-   https://raw.githubusercontent.com/Naluks/seanime-find-op-and-ending/main/find-op-and-end.json
+   https://raw.githubusercontent.com/Naluks/seanime-anime-song-search/main/find-op-and-end.json
    ```
 
 3. Click **Find**, then **Install**.
@@ -118,13 +118,14 @@ Open **Songs database** in the sidebar and expand **Community sharing**. Everyth
 
 ## Browser add-on
 
-The same songs and the same community database, in your browser: the [**browser addon**](https://github.com/Naluks/seanime-find-op-and-ending/tree/main/browser%20addon) folder holds an extension for Chrome, Brave and Edge. Open an anime page on AniList, MyAnimeList or any other site and it shows the openings and endings with YouTube links, and adds what it finds to the database. A **What song is this?** button listens to the tab and tells you the anime and OP/ED. See that folder's README to install it.
+The same songs and the same community database, in your browser: the [**browser addon**](https://github.com/Naluks/seanime-anime-song-search/tree/main/browser%20addon) folder holds an extension for Chrome, Brave and Edge. Open an anime page on AniList, MyAnimeList or any other site and it shows the openings and endings with YouTube links, and adds what it finds to the database. A **What song is this?** button listens to the tab and tells you the anime and OP/ED. See that folder's README to install it.
 
-The website now has a songs-first layout, per-tab statistics, a visitor count, English / Romaji titles (with alternative and short titles), a [download page for the add-on](https://naluks.github.io/seanime-find-op-and-ending/get.html), a [plugin page](https://naluks.github.io/seanime-find-op-and-ending/seanime.html) and a link to the general [Anime song search](https://naluks.github.io/anime-song-search/) site. Run the newest `supabase-setup.sql` once for the visitor count.
+The website now has a songs-first layout, per-tab statistics, a visitor count, English / Romaji titles (with alternative and short titles), a [download page for the add-on](https://naluks.github.io/seanime-anime-song-search/get.html), a [plugin page](https://naluks.github.io/seanime-anime-song-search/seanime.html) and a link to the general [Anime song search](https://naluks.github.io/anime-song-search/) site. Run the newest `supabase-setup.sql` once for the visitor count.
 
 > Older designs are saved in the `backups` folder: the add-on's first design, the website's first design (the one the site uses), and a minimal website design that was tried.
 
 ## Changelog
+- **2.19.1** - The repository was renamed to **seanime-anime-song-search**; the plugin URL, icon and website links point to the new name (the old URL keeps redirecting, but re-adding the plugin from the new URL is cleaner).
 - **2.19.0** - **Add a song by hand**: the artist is now required, and a **Search YouTube for this song** button lists results to pick from; the song is verified when a video has the song and the artist in its title (or the artist as the channel), otherwise a warning and an **Add anyway** button. (YouTube is read through the plugin's existing `www.youtube.com` permission; if it cannot be read the song can still be added.) **Fix:** the confirmation when moving a chapter name between lists is now shown inside the Preferences panel instead of a pop-up, so you can keep selecting chapters afterwards.
 - **2.18.0** - **Chapter names moved to the player Preferences** ("Find Anime Songs" tab; the tray fields are gone). Typed names are kept; each field has a **Default** button. New **Chapters of this episode** dropdown with timestamps and **Add as opening / Add as ending / Ignore** buttons (greyed out when the name is already listed, with a confirmation when it would move from another list). **Several chapters per episode** are kept as separate skip windows and the Skip button appears for each in turn; the main one is the chapter closest to 1:30. Extra chapters are sent to a new `skip_parts` table (run the newest `supabase-setup.sql`) and loaded by the plugin only, so the website still shows normal-length openings and endings. The Opening and Ending boxes got a **Chapter name** field (default Opening / Ending).
 - **2.17.0** - **Renamed to Find Anime Songs.** Only the name changed: the plugin ID (`find-op-and-end`), the repository address and the backup folder name in Downloads (*Find OP and END*) stay the same, so updates, saved data and older backups keep working. **Choose which video chapter names are caught**: new *Video chapter names* fields in the tray (opening names, ending names, names to ignore, and a switch for the built-in names). Names are separated by commas and matched as whole words. Names you type win over the built-in ones, and chapters with a different name never get mixed in: for example a chapter "end" followed by a chapter "credits" gives only the "end" part when "end" is your ending name.
@@ -171,4 +172,4 @@ The website now has a songs-first layout, per-tab statistics, a visitor count, E
 See https://github.com/Naluks
 
 ---
-Made by [Naluks](https://github.com/Naluks). Found a bug or have an idea? [Open an issue](https://github.com/Naluks/seanime-find-op-and-ending/issues).
+Made by [Naluks](https://github.com/Naluks). Found a bug or have an idea? [Open an issue](https://github.com/Naluks/seanime-anime-song-search/issues).

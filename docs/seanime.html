@@ -39,12 +39,12 @@ a.btn{color:var(--text)}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="top"><a href="./">&larr; Back to the catalogue</a><span><a href="https://github.com/Naluks/seanime-find-op-and-ending">GitHub</a> &nbsp; <a href="https://naluks.github.io/anime-song-search/">Anime song search</a></span></div>
+  <div class="top"><a href="./">&larr; Back to the catalogue</a><span><a href="https://github.com/Naluks/seanime-anime-song-search">GitHub</a> &nbsp; <a href="https://naluks.github.io/anime-song-search/">Anime song search</a></span></div>
   <h1>Find Anime Songs: the Seanime plugin</h1>
   <p class="lead">A plugin for Seanime that finds the opening and ending songs of the anime you watch, adds skip buttons from the video's chapters, and shares both with the community catalogue on this website.</p>
 </div></header>
 <main class="wrap">
-  <div class="btns"><a class="btn primary" href="https://github.com/Naluks/seanime-find-op-and-ending">GitHub page</a><a class="btn" href="https://seanime.app">Seanime</a></div>
+  <div class="btns"><a class="btn primary" href="https://github.com/Naluks/seanime-anime-song-search">GitHub page</a><a class="btn" href="https://seanime.app">Seanime</a></div>
 
   <h2>What it does</h2>
   <div class="card"><h3>Songs</h3><p>Finds the openings and endings of an anime (from the community catalogue, MyAnimeList and AnisongDB), with YouTube links, and lets you add a song by hand.</p></div>
@@ -54,7 +54,7 @@ a.btn{color:var(--text)}
   <h2>Install</h2>
   <ol>
     <li>In Seanime open <b>Extensions</b> &rarr; <b>Add extension</b> and paste this URL:
-      <div class="urlbox"><code id="url">https://raw.githubusercontent.com/Naluks/seanime-find-op-and-ending/main/find-op-and-end.json</code><button class="btn" id="copy" type="button">Copy plugin URL</button></div></li>
+      <div class="urlbox"><code id="url">https://raw.githubusercontent.com/Naluks/seanime-anime-song-search/main/find-op-and-end.json</code><button class="btn" id="copy" type="button">Copy plugin URL</button></div></li>
     <li>Grant the permissions it asks for, then reload the app (Ctrl+R).</li>
     <li>Open <b>Songs database</b> &rarr; <b>Community sharing</b> to send and download lists.</li>
   </ol>
@@ -64,6 +64,6 @@ a.btn{color:var(--text)}
 <script>
 document.getElementById("copy").onclick=function(){var b=this,u=document.getElementById("url").textContent;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("url"));getSelection().removeAllRanges();getSelection().addRange(r)}).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy plugin URL"},1500)})};
 </script>
-<footer><a href="./">Find Anime Songs</a> &middot; <a href="https://github.com/Naluks/seanime-find-op-and-ending">Source</a></footer>
+<footer><a href="./">Find Anime Songs</a> &middot; <a href="https://github.com/Naluks/seanime-anime-song-search">Source</a></footer>
 </div></body>
 </html>

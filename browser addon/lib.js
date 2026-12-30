@@ -32,9 +32,9 @@ export const DEFAULTS = {
 // ------------------------------------------------------------ edition and updates
 // which copy of the add-on this is: where its website and its GitHub page are (the update notice links there)
 export const EDITION = {
-    repo: "Naluks/seanime-find-op-and-ending",
-    site: "https://naluks.github.io/seanime-find-op-and-ending/",
-    manifest: "https://raw.githubusercontent.com/Naluks/seanime-find-op-and-ending/main/browser%20addon/manifest.json",
+    repo: "Naluks/seanime-anime-song-search",
+    site: "https://naluks.github.io/seanime-anime-song-search/",
+    manifest: "https://raw.githubusercontent.com/Naluks/seanime-anime-song-search/main/browser%20addon/manifest.json",
 }
 export function newer(a, b) {
     const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number)
